@@ -37,29 +37,118 @@
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      padding: 16px 20px 24px;
+      padding: 14px 18px 86px;
       box-shadow: 0 0 24px rgba(17, 24, 39, 0.08);
+      position: relative;
     }
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13px;
+      gap: 8px;
+      font-size: 14px;
       color: var(--muted);
       padding-bottom: 12px;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 40;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .brand-group strong {
+      color: var(--text);
+      font-size: 15px;
+      letter-spacing: 0.2px;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .menu-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .menu-btn:active { background: var(--bg); }
+    .menu-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(17, 24, 39, 0.14);
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 60;
+    }
+    .menu-dropdown.open { display: flex; }
+    .menu-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+    }
+    .menu-item:active, .menu-item.active {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .menu-sep {
+      height: 1px;
+      background: var(--line);
+      margin: 4px 6px;
+    }
+    .badge-num {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       background: var(--blue-soft);
       color: var(--blue);
+      white-space: nowrap;
     }
     .pill.ok { background: var(--green-soft); color: var(--green); }
     .pill.sim { background: var(--amber-soft); color: var(--amber); }
@@ -73,24 +162,25 @@
       padding: 10px;
       border-radius: 10px;
       margin-bottom: 14px;
-      font-size: 14px;
+      font-size: 13.5px;
     }
     .estop-banner.show { display: block; }
     .screen { display: none; flex-direction: column; flex: 1; }
     .screen.active { display: flex; }
-    h1 { font-size: 24px; margin: 0 0 14px; }
-    label { font-size: 13px; color: var(--muted); display: block; margin: 14px 0 6px; font-weight: 600; }
-    select, input[type="number"] {
+    h1 { font-size: 22px; margin: 0 0 12px; }
+    h2 { font-size: 14px; margin: 16px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    label { font-size: 13px; color: var(--muted); display: block; margin: 12px 0 6px; font-weight: 600; }
+    select, input[type="number"], input[type="text"], input[type="url"] {
       width: 100%;
-      padding: 13px 12px;
-      font-size: 16px;
+      padding: 12px;
+      font-size: 15px;
       border: 1.5px solid var(--line);
       border-radius: 12px;
       background: #fff;
       color: var(--text);
     }
     .info-box {
-      margin-top: 16px;
+      margin-top: 14px;
       padding: 12px 14px;
       border-radius: 12px;
       background: var(--bg);
@@ -98,14 +188,61 @@
       font-weight: 600;
       line-height: 1.45;
     }
+    .op-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .op-info {
+      color: var(--text);
+      font-weight: 600;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .op-info span { color: var(--muted); font-weight: 500; }
+    .op-switch-btn {
+      border: 1.5px solid var(--blue);
+      background: #fff;
+      color: var(--blue);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .op-switch-btn:active { background: var(--blue-soft); }
+    .op-history {
+      display: none;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 7px 10px;
+      border-radius: 10px;
+      margin: -6px 0 12px;
+      line-height: 1.4;
+    }
+    .op-history.show { display: block; }
     .btn {
       width: 100%;
-      min-height: 52px;
+      min-height: 50px;
       border-radius: 14px;
       border: 1.5px solid var(--blue);
       background: var(--blue-soft);
       color: var(--blue);
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       cursor: pointer;
       touch-action: manipulation;
@@ -117,20 +254,33 @@
       color: var(--text);
       font-weight: 600;
     }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn.danger {
+      border-color: var(--red);
+      background: var(--red-soft);
+      color: var(--red);
+    }
+    .btn.small {
+      min-height: 44px;
+      width: auto;
+      padding: 0 14px;
+      font-size: 14px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn:active:not(:disabled) { filter: brightness(0.94); }
     .spacer { flex: 1; min-height: 14px; }
-    .subhead { text-align: center; font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+    .subhead { text-align: center; font-size: 13.5px; color: var(--muted); margin-bottom: 8px; }
     .dpad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      max-width: 280px;
+      max-width: 274px;
       width: 100%;
-      margin: 12px auto 8px;
+      margin: 8px auto 8px;
     }
     .dir-btn {
-      height: 76px;
+      height: 74px;
       border-radius: 18px;
       border: 2px solid var(--blue);
       background: var(--blue-soft);
@@ -154,16 +304,16 @@
       text-align: center;
       font-size: 13px;
       color: var(--muted);
-      margin: 4px 0 14px;
+      margin: 4px 0 12px;
       min-height: 18px;
     }
-    .spd-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .spd-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
     .spd-btn {
-      min-height: 46px;
+      min-height: 44px;
       border-radius: 12px;
       border: 1.5px solid var(--line);
       background: #fff;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--text);
       cursor: pointer;
@@ -182,11 +332,11 @@
       color: var(--red);
       font-weight: 700;
       font-size: 13px;
-      margin: 4px 0 18px;
+      margin: 0 0 14px;
     }
     .count-big {
       text-align: center;
-      font-size: 64px;
+      font-size: 62px;
       font-weight: 800;
       line-height: 1;
       letter-spacing: -2px;
@@ -207,10 +357,10 @@
       background: var(--green);
       transition: width 0.2s ease, background 0.2s ease;
     }
-    .count-meta { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .count-meta { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
     .kor-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 8px; }
     .kor-btn {
-      min-height: 56px;
+      min-height: 54px;
       border-radius: 14px;
       border: 1.5px solid var(--line);
       background: #fff;
@@ -221,14 +371,14 @@
     }
     .kor-btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .sim-panel {
-      margin: 12px 0 14px;
+      margin: 10px 0 12px;
       padding: 12px;
       border: 1.5px dashed #d97706;
       background: #fffbeb;
       border-radius: 12px;
     }
     .sim-title {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--amber);
       margin-bottom: 8px;
@@ -254,12 +404,14 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 2px;
+      padding: 11px 2px;
       border-bottom: 1px solid var(--line);
-      font-size: 15px;
+      font-size: 14.5px;
       gap: 8px;
     }
-    .row.total { font-weight: 800; font-size: 17px; border-bottom-width: 2px; }
+    .row-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .row-sub { font-size: 12px; color: var(--muted); line-height: 1.35; }
+    .row.total { font-weight: 800; font-size: 16.5px; border-bottom-width: 2px; }
     .tag {
       font-size: 11px;
       font-weight: 700;
@@ -268,24 +420,172 @@
       background: var(--amber-soft);
       color: var(--amber);
       margin-left: 6px;
+      display: inline-block;
     }
     .tag.ok { background: var(--green-soft); color: var(--green); }
+    .filter-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .filter-btn {
+      min-height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .stat-card {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .stat-num { font-size: 22px; font-weight: 800; line-height: 1.2; }
+    .stat-lbl { font-size: 12px; color: var(--muted); }
+    .add-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .chip button {
+      border: none;
+      background: transparent;
+      color: var(--red);
+      font-weight: 800;
+      font-size: 14px;
+      line-height: 1;
+      padding: 0 2px;
+      cursor: pointer;
+    }
     .status-note { margin: 14px 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
     .status-note strong { color: var(--green); }
-    .link-reset {
-      background: none;
-      border: none;
-      color: var(--muted);
-      text-decoration: underline;
-      font-size: 12px;
-      padding: 4px 0;
-      cursor: pointer;
-      align-self: center;
-      margin-top: 8px;
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 80;
     }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 20px 45px rgba(17, 24, 39, 0.25);
+    }
+    .modal-card h2 {
+      font-size: 18px;
+      color: var(--text);
+      text-transform: none;
+      letter-spacing: 0;
+      margin: 0 0 10px;
+    }
+    .modal-info {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
+      z-index: 45;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-btn.active { color: var(--blue); background: var(--blue-soft); }
+    .nav-dot {
+      position: absolute;
+      top: 3px;
+      right: 12px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-dot.show { display: inline-flex; }
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 76px;
       left: 50%;
       transform: translateX(-50%);
       background: #111827;
@@ -304,31 +604,47 @@
 <body>
   <div class="app">
     <div class="topbar">
-      <strong>U-APÔNG</strong>
-      <span class="pill sim" id="conn-pill">Mode Simulasi</span>
+      <div class="brand-group">
+        <strong>U-APÔNG</strong>
+      </div>
+      <div class="topbar-right">
+        <span class="pill sim" id="conn-pill">Mode Simulasi</span>
+        <button class="menu-btn" id="btn-menu" aria-label="Buka menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="menu-dropdown" id="menu-dropdown">
+        <button class="menu-item" data-nav="awal">Perjalanan baru</button>
+        <button class="menu-item" data-nav="jalan">Kendali jalan</button>
+        <button class="menu-item" data-nav="muat">Mode muat</button>
+        <button class="menu-item" id="menu-ganti-op">Ganti operator</button>
+        <button class="menu-item" data-nav="ringkasan">Ringkasan &amp; sinkron</button>
+        <button class="menu-item" data-nav="riwayat">
+          <span>Riwayat transaksi</span>
+          <span class="badge-num" id="menu-pending-badge" style="display:none">0</span>
+        </button>
+        <div class="menu-sep"></div>
+        <button class="menu-item" data-nav="pengaturan">Pengaturan</button>
+        <a class="menu-item" id="menu-sheet-link" href="https://docs.google.com/spreadsheets/d/16ryh91fYjb2lU_dR0SXtyvh62baSB_JRDhsmp7Kw7gY/edit?gid=0#gid=0" target="_blank" rel="noopener">Buka Google Sheets ↗</a>
+      </nav>
     </div>
 
     <div class="estop-banner" id="estop-banner">E-STOP AKTIF — DAYA MOTOR DIPUTUS</div>
 
-    <!-- Layar 1: Awal -->
     <section class="screen active" id="scr-awal">
       <h1>Perjalanan baru</h1>
       <label for="sel-blok">Blok kebun</label>
-      <select id="sel-blok">
-        <option value="B-01">B-01</option>
-        <option value="B-02">B-02</option>
-        <option value="B-03" selected>B-03</option>
-        <option value="B-05">B-05</option>
-      </select>
+      <select id="sel-blok"></select>
 
       <label for="sel-op">Operator</label>
-      <select id="sel-op">
-        <option value="Iman">Iman</option>
-        <option value="Operator 1">Operator 1</option>
-        <option value="Operator 2">Operator 2</option>
-      </select>
+      <select id="sel-op"></select>
 
-      <label for="inp-max">Batas maksimal muatan (butir)</label>
+      <label for="inp-max">Batas maksimal muatan</label>
       <input type="number" id="inp-max" min="1" max="500" value="15">
 
       <div class="info-box" id="awal-bat">Baterai: 86% (13.4V · 0.2A) · ± 2,0 jam</div>
@@ -336,9 +652,12 @@
       <button class="btn primary" id="btn-mulai">Mulai perjalanan</button>
     </section>
 
-    <!-- Layar 2: Jalan -->
     <section class="screen" id="scr-jalan">
-      <div class="subhead" id="jalan-head">Jalan · baterai 86% · blok B-03</div>
+      <div class="op-bar">
+        <div class="op-info"><span>Op:</span> <span id="jalan-op-name" style="color:var(--text);font-weight:700">Iman</span></div>
+        <button type="button" class="op-switch-btn" data-open-ganti>Ganti op</button>
+      </div>
+      <div class="subhead" id="jalan-head">Jalan · 86% · 0.2A · blok B-03</div>
       <div class="dpad">
         <div></div>
         <button class="dir-btn" data-dir="W" aria-label="Maju">▲</button>
@@ -360,7 +679,7 @@
       </div>
 
       <div class="sim-panel">
-        <div class="sim-title">Panel Simulasi (pengganti ESP32)</div>
+        <div class="sim-title">Panel Simulasi</div>
         <div class="sim-row">
           <button class="sim-btn danger" id="sim-estop-btn">Aktifkan E-Stop</button>
           <button class="sim-btn" id="sim-fs-btn">Tes Failsafe 2 dtk</button>
@@ -372,8 +691,11 @@
       <button class="btn ghost" id="btn-ke-ringkasan">Lihat ringkasan</button>
     </section>
 
-    <!-- Layar 3: Muat -->
     <section class="screen" id="scr-muat">
+      <div class="op-bar">
+        <div class="op-info"><span>Op:</span> <span id="muat-op-name" style="color:var(--text);font-weight:700">Iman</span></div>
+        <button type="button" class="op-switch-btn" data-open-ganti>Ganti op</button>
+      </div>
       <div class="subhead" id="muat-head">Muat · titik kumpul 1</div>
       <div class="lock-badge" id="muat-badge">Motor terkunci</div>
 
@@ -381,6 +703,7 @@
       <div class="count-label" id="muat-label">sisa kapasitas 15 butir</div>
       <div class="bar-wrap"><div class="bar-fill" id="muat-bar"></div></div>
       <div class="count-meta" id="muat-meta">Sensor IR: 0 · Koreksi: +0</div>
+      <div class="op-history" id="muat-op-log"></div>
 
       <div class="kor-row">
         <button class="kor-btn" id="btn-min">−1</button>
@@ -392,7 +715,7 @@
         <div class="sim-title">Panel Simulasi Sensor IR</div>
         <div class="sim-row">
           <button class="sim-btn" id="sim-ir-ok">IR1 → IR2 (+1)</button>
-          <button class="sim-btn" id="sim-ir-err">IR2 duluan (tolak)</button>
+          <button class="sim-btn" id="sim-ir-err">IR2 duluan</button>
         </div>
       </div>
 
@@ -400,28 +723,136 @@
       <button class="btn primary" id="btn-selesai-muat">Selesai muat</button>
     </section>
 
-    <!-- Layar 4: Ringkasan -->
     <section class="screen" id="scr-ringkasan">
-      <div class="subhead" id="ring-head">Ringkasan · blok B-03 · Iman</div>
+      <div class="op-bar">
+        <div class="op-info"><span>Op:</span> <span id="ring-op-name" style="color:var(--text);font-weight:700">Iman</span></div>
+        <button type="button" class="op-switch-btn" data-open-ganti>Ganti op</button>
+      </div>
+      <div class="subhead" id="ring-head">Ringkasan · blok B-03</div>
       <div class="list" id="ring-list"></div>
 
       <div class="status-note">
         <strong id="sd-status">✓ tersimpan di memori browser</strong><br>
-        <span id="sync-status">0 transaksi menunggu sinkron</span>
+        <span id="sync-status">0 transaksi belum disinkron</span>
       </div>
 
       <div class="spacer"></div>
       <button class="btn ghost" id="btn-lanjut-jalan" style="margin-bottom:10px">Ke titik kumpul berikutnya</button>
       <button class="btn" id="btn-sinkron" style="margin-bottom:10px">Sinkron ke Google Sheets</button>
       <button class="btn primary" id="btn-tutup">Tutup perjalanan</button>
-      <button class="link-reset" id="btn-reset-lokal">Hapus riwayat tes lokal</button>
+    </section>
+
+    <section class="screen" id="scr-riwayat">
+      <h1>Riwayat transaksi</h1>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="hist-total-butir">0</div>
+          <div class="stat-lbl">Total butir</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="hist-pending-count">0</div>
+          <div class="stat-lbl">Belum sinkron</div>
+        </div>
+      </div>
+
+      <div class="filter-row" id="hist-filters">
+        <button class="filter-btn active" data-filter="semua">Semua</button>
+        <button class="filter-btn" data-filter="belum">Belum</button>
+        <button class="filter-btn" data-filter="terkirim">Terkirim</button>
+      </div>
+
+      <div class="list" id="hist-list"></div>
+
+      <div class="spacer"></div>
+      <div class="btn-row">
+        <button class="btn ghost" id="btn-export-csv">Unduh CSV</button>
+        <button class="btn" id="btn-sinkron-hist">Sinkron</button>
+      </div>
+    </section>
+
+    <section class="screen" id="scr-pengaturan">
+      <h1>Pengaturan</h1>
+
+      <h2>Daftar blok kebun</h2>
+      <div class="add-row">
+        <input type="text" id="inp-new-blok" placeholder="Contoh: B-07">
+        <button class="btn small" id="btn-add-blok">Tambah</button>
+      </div>
+      <div class="chip-wrap" id="chip-bloks"></div>
+
+      <h2>Daftar operator</h2>
+      <div class="add-row">
+        <input type="text" id="inp-new-op" placeholder="Contoh: Budi">
+        <button class="btn small" id="btn-add-op">Tambah</button>
+      </div>
+      <div class="chip-wrap" id="chip-ops"></div>
+
+      <h2>Batas &amp; koneksi</h2>
+      <label for="inp-set-max">Batas maksimal muatan default</label>
+      <input type="number" id="inp-set-max" min="1" max="500" value="15">
+
+      <label for="inp-script-url">URL Google Apps Script</label>
+      <input type="url" id="inp-script-url" placeholder="https://script.google.com/macros/s/.../exec">
+
+      <button class="btn primary" id="btn-save-settings" style="margin-top:12px">Simpan pengaturan</button>
+
+      <div class="spacer"></div>
+      <button class="btn danger" id="btn-reset-lokal" style="margin-top:14px">Hapus riwayat tes lokal</button>
     </section>
   </div>
+
+  <!-- Popup ganti operator tanpa reset buah -->
+  <div class="modal-backdrop" id="modal-ganti-op" role="dialog" aria-modal="true" aria-labelledby="ganti-op-title">
+    <div class="modal-card">
+      <h2 id="ganti-op-title">Ganti operator</h2>
+      <div class="modal-info">
+        <div id="ganti-info-now">Operator sekarang: Iman</div>
+        <div id="ganti-info-count">Buah tetap: 0/15 butir — nggak balik ke 0</div>
+      </div>
+
+      <label for="sel-ganti-op">Pilih operator pengganti</label>
+      <select id="sel-ganti-op"></select>
+
+      <label for="inp-ganti-op-baru">Atau ketik nama baru</label>
+      <input type="text" id="inp-ganti-op-baru" placeholder="Contoh: Andi">
+
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" id="btn-batal-ganti">Batal</button>
+        <button type="button" class="btn primary" id="btn-konfirm-ganti">Lanjutkan muat</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navigasi utama">
+    <button class="nav-btn active" data-nav="awal">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg>
+      <span>Awal</span>
+    </button>
+    <button class="nav-btn" data-nav="jalan">
+      <svg viewBox="0 0 24 24"><polygon points="12 3 19 20 12 16 5 20 12 3"></polygon></svg>
+      <span>Jalan</span>
+    </button>
+    <button class="nav-btn" data-nav="muat">
+      <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+      <span>Muat</span>
+    </button>
+    <button class="nav-btn" data-nav="ringkasan">
+      <svg viewBox="0 0 24 24"><path d="M9 5h11"></path><path d="M9 12h11"></path><path d="M9 19h11"></path><circle cx="4.5" cy="5" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="19" r="1"></circle></svg>
+      <span>Ringkas</span>
+    </button>
+    <button class="nav-btn" data-nav="riwayat">
+      <span class="nav-dot" id="nav-pending-dot">0</span>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+      <span>Riwayat</span>
+    </button>
+  </nav>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby9284Nus6tk2kPxPZ-nrjtYNs68ariqyC6tsr7qNRYgytqPx59-KgLdDuVRIgc7mHF/exec';
+    const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby9284Nus6tk2kPxPZ-nrjtYNs68ariqyC6tsr7qNRYgytqPx59-KgLdDuVRIgc7mHF/exec';
+    const DEFAULT_BLOKS = ['B-01', 'B-02', 'B-03', 'B-04', 'B-05', 'B-06'];
+    const DEFAULT_OPS = ['Iman', 'Operator 1', 'Operator 2', 'Operator 3'];
     const isEsp32 = (location.hostname === '192.168.4.1');
 
     let ws = null;
@@ -429,6 +860,7 @@
     let failsafeTimer = null;
     let activeDir = null;
     let toastTimer = null;
+    let histFilter = 'semua';
 
     function pad2(n) { return String(n).padStart(2, '0'); }
     function formatWaktu(d) {
@@ -452,11 +884,22 @@
 
     let nomorTrip = loadStorage('uapong_trip_no', 1);
     let localRows = loadStorage('uapong_rows', []);
+    let blokList = loadStorage('uapong_bloks', DEFAULT_BLOKS);
+    let opList = loadStorage('uapong_ops', DEFAULT_OPS);
+    let defaultMax = loadStorage('uapong_max', 15);
+    let scriptUrl = loadStorage('uapong_script_url', DEFAULT_SCRIPT_URL);
+
+    if (!Array.isArray(blokList) || blokList.length === 0) blokList = [...DEFAULT_BLOKS];
+    if (!Array.isArray(opList) || opList.length === 0) opList = [...DEFAULT_OPS];
+
+    const startOp = opList.includes('Iman') ? 'Iman' : opList[0];
 
     const state = {
       idPerjalanan: formatId(new Date(), nomorTrip),
-      blok: 'B-03',
-      op: 'Iman',
+      blok: blokList.includes('B-03') ? 'B-03' : blokList[0],
+      op: startOp,
+      titikOps: [startOp],
+      opLog: [],
       bat: 86,
       volt: 13.4,
       arus: 0.2,
@@ -468,7 +911,7 @@
       titik: 1,
       ir: 0,
       kor: 0,
-      max: 15,
+      max: defaultMax,
       penuh: false,
       sdOk: true,
       tripLog: []
@@ -490,13 +933,279 @@
       }
     }
 
-    function showScreen(name) {
+    function formatOperatorChain() {
+      return state.titikOps.length > 0 ? state.titikOps.join(' -> ') : state.op;
+    }
+
+    function closeMenu() {
+      $('menu-dropdown').classList.remove('open');
+      $('btn-menu').setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleMenu() {
+      const open = $('menu-dropdown').classList.toggle('open');
+      $('btn-menu').setAttribute('aria-expanded', String(open));
+    }
+
+    function openGantiOpModal() {
+      closeMenu();
+      stopDrive();
+
+      const sel = $('sel-ganti-op');
+      sel.innerHTML = '';
+      opList.forEach(o => {
+        const opt = document.createElement('option');
+        opt.value = o;
+        opt.textContent = o === state.op ? `${o} (aktif)` : o;
+        sel.appendChild(opt);
+      });
+      const alt = opList.find(o => o !== state.op);
+      sel.value = alt || state.op;
+
+      $('inp-ganti-op-baru').value = '';
+      $('ganti-info-now').textContent = `Operator sekarang: ${state.op}`;
+      $('ganti-info-count').textContent = `Buah tetap: ${state.ir + state.kor}/${state.max} butir — nggak balik ke 0`;
+      $('modal-ganti-op').classList.add('open');
+    }
+
+    function closeGantiOpModal() {
+      $('modal-ganti-op').classList.remove('open');
+    }
+
+    function confirmGantiOp() {
+      const typed = $('inp-ganti-op-baru').value.trim();
+      const picked = $('sel-ganti-op').value;
+      const newOp = typed || picked;
+      if (!newOp) {
+        showToast('Pilih atau ketik nama operator dulu');
+        return;
+      }
+
+      if (typed && !opList.includes(typed)) {
+        opList.push(typed);
+        saveStorage('uapong_ops', opList);
+      }
+
+      const oldOp = state.op;
+      if (newOp === oldOp) {
+        closeGantiOpModal();
+        showToast('Operator masih sama, nggak ada perubahan');
+        return;
+      }
+
+      const nowCount = state.ir + state.kor;
+      state.op = newOp;
+
+      if (nowCount > 0) {
+        if (state.titikOps.length === 0) state.titikOps.push(oldOp);
+        if (state.titikOps[state.titikOps.length - 1] !== newOp) {
+          state.titikOps.push(newOp);
+        }
+        state.opLog.push({
+          from: oldOp,
+          to: newOp,
+          count: nowCount,
+          waktu: formatWaktu(new Date()).slice(11)
+        });
+      } else {
+        state.titikOps = [newOp];
+      }
+
+      populateSelects();
+      if (isEsp32) sendCmd({ cmd: 'ganti_op', op: newOp });
+      closeGantiOpModal();
+      render();
+      showToast(`Lanjut pakai ${newOp} · buah tetap ${nowCount}/${state.max}`);
+    }
+
+    function populateSelects() {
+      const selBlok = $('sel-blok');
+      const prevBlok = state.blok;
+      selBlok.innerHTML = '';
+      blokList.forEach(b => {
+        const opt = document.createElement('option');
+        opt.value = b;
+        opt.textContent = b;
+        selBlok.appendChild(opt);
+      });
+      state.blok = blokList.includes(prevBlok) ? prevBlok : blokList[0];
+      selBlok.value = state.blok;
+
+      const selOp = $('sel-op');
+      const prevOp = state.op;
+      selOp.innerHTML = '';
+      opList.forEach(o => {
+        const opt = document.createElement('option');
+        opt.value = o;
+        opt.textContent = o;
+        selOp.appendChild(opt);
+      });
+      state.op = opList.includes(prevOp) ? prevOp : opList[0];
+      selOp.value = state.op;
+    }
+
+    function renderChips() {
+      const wrapBloks = $('chip-bloks');
+      wrapBloks.innerHTML = '';
+      blokList.forEach(b => {
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.append(document.createTextNode(b));
+        const x = document.createElement('button');
+        x.type = 'button';
+        x.textContent = '×';
+        x.setAttribute('aria-label', 'Hapus ' + b);
+        x.onclick = () => {
+          if (blokList.length <= 1) {
+            showToast('Minimal harus ada 1 blok kebun');
+            return;
+          }
+          blokList = blokList.filter(v => v !== b);
+          saveStorage('uapong_bloks', blokList);
+          populateSelects();
+          renderChips();
+          render();
+        };
+        chip.appendChild(x);
+        wrapBloks.appendChild(chip);
+      });
+
+      const wrapOps = $('chip-ops');
+      wrapOps.innerHTML = '';
+      opList.forEach(o => {
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.append(document.createTextNode(o));
+        const x = document.createElement('button');
+        x.type = 'button';
+        x.textContent = '×';
+        x.setAttribute('aria-label', 'Hapus ' + o);
+        x.onclick = () => {
+          if (opList.length <= 1) {
+            showToast('Minimal harus ada 1 operator');
+            return;
+          }
+          opList = opList.filter(v => v !== o);
+          saveStorage('uapong_ops', opList);
+          populateSelects();
+          renderChips();
+          render();
+        };
+        chip.appendChild(x);
+        wrapOps.appendChild(chip);
+      });
+    }
+
+    function showScreen(name, syncMode = true) {
+      closeMenu();
       state.mode = name;
-      ['awal', 'jalan', 'muat', 'ringkasan'].forEach(s => {
+      ['awal', 'jalan', 'muat', 'ringkasan', 'riwayat', 'pengaturan'].forEach(s => {
         $('scr-' + s).classList.toggle('active', s === name);
       });
+      document.querySelectorAll('[data-nav]').forEach(el => {
+        el.classList.toggle('active', el.dataset.nav === name);
+      });
       if (name !== 'jalan') stopDrive();
+      if (name === 'pengaturan') {
+        $('inp-set-max').value = defaultMax;
+        $('inp-script-url').value = scriptUrl;
+        renderChips();
+      }
+      if (isEsp32 && syncMode) {
+        if (name === 'jalan' || name === 'muat' || name === 'ringkasan') {
+          sendCmd({ cmd: 'mode', mode: name });
+        }
+      }
       render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function getDisplayRows() {
+      if (isEsp32) {
+        return state.tripLog.map(item => ({
+          id_perjalanan: state.idPerjalanan,
+          waktu: 'Live ESP32',
+          blok: state.blok,
+          operator: formatOperatorChain(),
+          titik_kumpul: item.titik,
+          jumlah_buah: item.ir,
+          koreksi: item.kor,
+          status_sinkron: 'microSD'
+        }));
+      }
+      return localRows;
+    }
+
+    function renderRiwayat() {
+      const all = getDisplayRows();
+      let totalButir = 0;
+      let pending = 0;
+      all.forEach(r => {
+        totalButir += r.jumlah_buah + r.koreksi;
+        if (r.status_sinkron === 'belum') pending++;
+      });
+
+      $('hist-total-butir').textContent = totalButir;
+      $('hist-pending-count').textContent = isEsp32 ? state.tripLog.length : pending;
+
+      const dot = $('nav-pending-dot');
+      const menuBadge = $('menu-pending-badge');
+      if (!isEsp32 && pending > 0) {
+        dot.textContent = pending > 99 ? '99+' : pending;
+        dot.classList.add('show');
+        menuBadge.textContent = pending;
+        menuBadge.style.display = 'inline-flex';
+      } else {
+        dot.classList.remove('show');
+        menuBadge.style.display = 'none';
+      }
+
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.filter === histFilter);
+      });
+
+      const filtered = all.filter(r => {
+        if (histFilter === 'semua') return true;
+        return r.status_sinkron === histFilter;
+      });
+
+      const list = $('hist-list');
+      list.innerHTML = '';
+      if (filtered.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'row';
+        empty.style.color = 'var(--muted)';
+        empty.textContent = 'Belum ada transaksi di filter ini';
+        list.appendChild(empty);
+        return;
+      }
+
+      filtered.slice().reverse().forEach(item => {
+        const sub = item.jumlah_buah + item.koreksi;
+        const korStr = (item.koreksi >= 0 ? '+' : '') + item.koreksi;
+        const row = document.createElement('div');
+        row.className = 'row';
+
+        const main = document.createElement('div');
+        main.className = 'row-main';
+        const top = document.createElement('div');
+        top.textContent = `${item.blok} · Titik ${item.titik_kumpul}`;
+        const tag = document.createElement('span');
+        tag.className = 'tag' + (item.status_sinkron === 'terkirim' ? ' ok' : '');
+        tag.textContent = item.status_sinkron;
+        top.appendChild(tag);
+
+        const meta = document.createElement('div');
+        meta.className = 'row-sub';
+        const estafetTxt = item.ganti_log ? ` · estafet ${item.ganti_log}` : '';
+        meta.textContent = `${item.waktu} · ${item.operator} · IR ${item.jumlah_buah}, kor ${korStr}${estafetTxt}`;
+        main.append(top, meta);
+
+        const right = document.createElement('strong');
+        right.textContent = `${sub} btr`;
+        row.append(main, right);
+        list.appendChild(row);
+      });
     }
 
     function render() {
@@ -515,12 +1224,15 @@
       document.querySelectorAll('.sim-panel').forEach(el => {
         el.style.display = isEsp32 ? 'none' : 'block';
       });
-      $('btn-reset-lokal').style.display = isEsp32 ? 'none' : 'inline-block';
-
+      $('btn-reset-lokal').style.display = isEsp32 ? 'none' : 'block';
       $('estop-banner').classList.toggle('show', state.estop);
       if (!isEsp32) {
         $('sim-estop-btn').textContent = state.estop ? 'Lepas E-Stop' : 'Aktifkan E-Stop';
       }
+
+      $('jalan-op-name').textContent = state.op;
+      $('muat-op-name').textContent = state.op;
+      $('ring-op-name').textContent = state.op;
 
       const estJam = (state.bat / 43).toFixed(1).replace('.', ',');
       $('awal-bat').textContent = `Baterai: ${state.bat}% (${state.volt.toFixed(1)}V · ${state.arus.toFixed(1)}A) · ± ${estJam} jam`;
@@ -549,11 +1261,20 @@
       $('btn-plus').disabled = penuh;
       $('btn-min').disabled = total <= 0;
 
+      const opLogEl = $('muat-op-log');
+      if (state.opLog.length > 0) {
+        opLogEl.textContent = 'Estafet: ' + state.opLog.map(l => `${l.from} → ${l.to} (di ${l.count} btr)`).join(' · ');
+        opLogEl.classList.add('show');
+      } else {
+        opLogEl.textContent = '';
+        opLogEl.classList.remove('show');
+      }
+
       document.querySelectorAll('.spd-btn').forEach(b => {
         b.classList.toggle('active', Number(b.dataset.spd) === state.spd);
       });
 
-      $('ring-head').textContent = `Ringkasan · blok ${state.blok} · ${state.op}`;
+      $('ring-head').textContent = `Ringkasan · blok ${state.blok}`;
       const list = $('ring-list');
       list.innerHTML = '';
       const activeRows = isEsp32
@@ -570,7 +1291,9 @@
 
         const row = document.createElement('div');
         row.className = 'row';
-        const left = document.createElement('span');
+        const main = document.createElement('div');
+        main.className = 'row-main';
+        const left = document.createElement('div');
         left.textContent = `Titik ${titikVal}`;
         if (!isEsp32) {
           const tag = document.createElement('span');
@@ -578,9 +1301,16 @@
           tag.textContent = item.status_sinkron;
           left.appendChild(tag);
         }
+        main.appendChild(left);
+        if (!isEsp32 && item.operator) {
+          const subOp = document.createElement('div');
+          subOp.className = 'row-sub';
+          subOp.textContent = item.operator;
+          main.appendChild(subOp);
+        }
         const right = document.createElement('span');
         right.textContent = `${sub} butir`;
-        row.append(left, right);
+        row.append(main, right);
         list.appendChild(row);
       });
 
@@ -605,10 +1335,12 @@
         $('sync-status').textContent = `siap sinkron ke spreadsheet (${activeRows.length} transaksi)`;
       } else {
         const pending = localRows.filter(r => r.status_sinkron === 'belum').length;
-        $('sd-status').textContent = '✓ tersimpan di memori browser (pengganti microSD)';
+        $('sd-status').textContent = '✓ tersimpan di memori browser';
         $('sd-status').style.color = 'var(--green)';
         $('sync-status').textContent = `${pending} transaksi belum disinkron ke Google Sheets`;
       }
+
+      renderRiwayat();
     }
 
     function connectWs() {
@@ -633,6 +1365,7 @@
           if (typeof d.max === 'number') state.max = d.max;
           if (typeof d.penuh === 'boolean') state.penuh = d.penuh;
           if (typeof d.sd === 'boolean') state.sdOk = d.sd;
+          if (typeof d.op === 'string' && d.op.length) state.op = d.op;
           if (Array.isArray(d.tripLog)) state.tripLog = d.tripLog;
           render();
         } catch (_) {}
@@ -695,15 +1428,18 @@
         showToast('Nggak ada data baru buat dikirim');
         return;
       }
-      const btn = $('btn-sinkron');
-      btn.disabled = true;
-      btn.textContent = 'Mengirim...';
+      const btn1 = $('btn-sinkron');
+      const btn2 = $('btn-sinkron-hist');
+      btn1.disabled = true;
+      btn2.disabled = true;
+      btn1.textContent = 'Mengirim...';
+      btn2.textContent = 'Mengirim...';
       let ok = 0;
       let gagal = 0;
 
       for (const row of pending) {
         try {
-          const res = await fetch(SCRIPT_URL, {
+          const res = await fetch(scriptUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({
@@ -729,17 +1465,167 @@
       }
 
       saveStorage('uapong_rows', localRows);
-      btn.disabled = false;
-      btn.textContent = 'Sinkron ke Google Sheets';
+      btn1.disabled = false;
+      btn2.disabled = false;
+      btn1.textContent = 'Sinkron ke Google Sheets';
+      btn2.textContent = 'Sinkron';
       render();
       showToast(`Sinkron beres! Terkirim: ${ok} · Gagal: ${gagal}`);
     }
 
+    function escapeCsv(val) {
+      const s = String(val);
+      return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    }
+
+    function downloadCsv() {
+      const rows = getDisplayRows();
+      if (rows.length === 0) {
+        showToast('Belum ada data buat diunduh');
+        return;
+      }
+      const header = 'id_perjalanan,waktu,blok,operator,titik_kumpul,jumlah_buah,koreksi,status_sinkron';
+      const lines = rows.map(r => [
+        r.id_perjalanan, r.waktu, r.blok, r.operator,
+        r.titik_kumpul, r.jumlah_buah, r.koreksi, r.status_sinkron
+      ].map(escapeCsv).join(','));
+      const blob = new Blob([header + '\n' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `uapong_log_${formatId(new Date(), nomorTrip)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('File CSV berhasil diunduh');
+    }
+
+    // Event menu & popup ganti operator
+    $('btn-menu').onclick = e => {
+      e.stopPropagation();
+      toggleMenu();
+    };
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.topbar')) closeMenu();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeMenu();
+        closeGantiOpModal();
+      }
+    });
+    document.querySelectorAll('[data-nav]').forEach(el => {
+      el.onclick = () => showScreen(el.dataset.nav);
+    });
+    $('menu-ganti-op').onclick = openGantiOpModal;
+    document.querySelectorAll('[data-open-ganti]').forEach(el => {
+      el.onclick = openGantiOpModal;
+    });
+    $('btn-batal-ganti').onclick = closeGantiOpModal;
+    $('btn-konfirm-ganti').onclick = confirmGantiOp;
+    $('modal-ganti-op').onclick = e => {
+      if (e.target.id === 'modal-ganti-op') closeGantiOpModal();
+    };
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.onclick = () => {
+        histFilter = btn.dataset.filter;
+        renderRiwayat();
+      };
+    });
+
+    $('btn-export-csv').onclick = downloadCsv;
+    $('btn-sinkron-hist').onclick = () => {
+      if (isEsp32) {
+        sendCmd({ cmd: 'sinkron' });
+        showToast('Sinkron dimulai — Wi-Fi AP jeda bentar');
+      } else {
+        sinkronSimulasi();
+      }
+    };
+
+    // Event pengaturan
+    $('btn-add-blok').onclick = () => {
+      const val = $('inp-new-blok').value.trim();
+      if (!val) return;
+      if (blokList.includes(val)) {
+        showToast('Blok udah ada di daftar');
+        return;
+      }
+      blokList.push(val);
+      saveStorage('uapong_bloks', blokList);
+      $('inp-new-blok').value = '';
+      populateSelects();
+      renderChips();
+      showToast(`Blok ${val} ditambahin`);
+    };
+
+    $('btn-add-op').onclick = () => {
+      const val = $('inp-new-op').value.trim();
+      if (!val) return;
+      if (opList.includes(val)) {
+        showToast('Operator udah ada di daftar');
+        return;
+      }
+      opList.push(val);
+      saveStorage('uapong_ops', opList);
+      $('inp-new-op').value = '';
+      populateSelects();
+      renderChips();
+      showToast(`Operator ${val} ditambahin`);
+    };
+
+    $('btn-save-settings').onclick = () => {
+      const m = parseInt($('inp-set-max').value, 10);
+      defaultMax = (m >= 1 && m <= 500) ? m : 15;
+      $('inp-set-max').value = defaultMax;
+      $('inp-max').value = defaultMax;
+      state.max = defaultMax;
+      state.penuh = (state.ir + state.kor >= state.max);
+      saveStorage('uapong_max', defaultMax);
+
+      const u = $('inp-script-url').value.trim();
+      if (u.startsWith('https://')) {
+        scriptUrl = u;
+        saveStorage('uapong_script_url', scriptUrl);
+      } else if (u.length > 0) {
+        showToast('URL harus diawali https://');
+        return;
+      }
+      render();
+      showToast('Pengaturan kesimpen');
+    };
+
+    $('btn-reset-lokal').onclick = () => {
+      localRows = [];
+      nomorTrip = 1;
+      saveStorage('uapong_rows', localRows);
+      saveStorage('uapong_trip_no', nomorTrip);
+      state.idPerjalanan = formatId(new Date(), nomorTrip);
+      state.titik = 1;
+      state.titikOps = [state.op];
+      state.opLog = [];
+      showToast('Riwayat lokal udah dikosongin');
+      render();
+    };
+
+    // Event alur utama
+    $('sel-blok').onchange = () => { state.blok = $('sel-blok').value; };
+    $('sel-op').onchange = () => {
+      if (state.ir + state.kor === 0) {
+        state.op = $('sel-op').value;
+        state.titikOps = [state.op];
+      }
+    };
+
     $('btn-mulai').onclick = () => {
       state.blok = $('sel-blok').value;
       state.op = $('sel-op').value;
+      state.titikOps = [state.op];
+      state.opLog = [];
       const m = parseInt($('inp-max').value, 10);
-      state.max = (m >= 1 && m <= 500) ? m : 15;
+      state.max = (m >= 1 && m <= 500) ? m : defaultMax;
       $('inp-max').value = state.max;
       state.titik = 1;
       state.ir = 0;
@@ -748,7 +1634,7 @@
       state.tripLog = [];
       state.idPerjalanan = formatId(new Date(), nomorTrip);
       if (isEsp32) sendCmd({ cmd: 'start', blok: state.blok, op: state.op });
-      showScreen('jalan');
+      showScreen('jalan', false);
     };
 
     document.querySelectorAll('.spd-btn').forEach(btn => {
@@ -786,7 +1672,7 @@
       if (state.estop) { showToast('E-Stop lagi aktif'); return; }
       stopDrive();
       applySimDrive('W');
-      $('drive-hint').textContent = 'Sinyal putus... menunggu failsafe 2 dtk';
+      $('drive-hint').textContent = 'Sinyal putus... nunggu failsafe 2 dtk';
       if (failsafeTimer) clearTimeout(failsafeTimer);
       failsafeTimer = setTimeout(() => {
         applySimDrive('STOP');
@@ -795,14 +1681,8 @@
       }, 2000);
     };
 
-    $('btn-ke-muat').onclick = () => {
-      if (isEsp32) sendCmd({ cmd: 'mode', mode: 'muat' });
-      showScreen('muat');
-    };
-    $('btn-ke-ringkasan').onclick = () => {
-      if (isEsp32) sendCmd({ cmd: 'mode', mode: 'ringkasan' });
-      showScreen('ringkasan');
-    };
+    $('btn-ke-muat').onclick = () => showScreen('muat');
+    $('btn-ke-ringkasan').onclick = () => showScreen('ringkasan');
 
     $('btn-plus').onclick = () => {
       if (state.penuh || (state.ir + state.kor >= state.max)) {
@@ -850,25 +1730,27 @@
           id_perjalanan: state.idPerjalanan,
           waktu: formatWaktu(new Date()),
           blok: state.blok,
-          operator: state.op,
-          titik_kumpul: state.titik,
+          operator: formatOperatorChain(),
           jumlah_buah: state.ir,
           koreksi: state.kor,
-          status_sinkron: 'belum'
+          titik_kumpul: state.titik,
+          status_sinkron: 'belum',
+          ganti_log: state.opLog.length
+            ? state.opLog.map(x => `${x.from}->${x.to}@${x.count}`).join('; ')
+            : ''
         });
         saveStorage('uapong_rows', localRows);
         state.titik++;
         state.ir = 0;
         state.kor = 0;
         state.penuh = false;
+        state.titikOps = [state.op];
+        state.opLog = [];
       }
-      showScreen('ringkasan');
+      showScreen('ringkasan', false);
     };
 
-    $('btn-lanjut-jalan').onclick = () => {
-      if (isEsp32) sendCmd({ cmd: 'mode', mode: 'jalan' });
-      showScreen('jalan');
-    };
+    $('btn-lanjut-jalan').onclick = () => showScreen('jalan');
 
     $('btn-sinkron').onclick = () => {
       if (isEsp32) {
@@ -890,22 +1772,17 @@
         state.ir = 0;
         state.kor = 0;
         state.penuh = false;
+        state.titikOps = [state.op];
+        state.opLog = [];
       }
       showToast('Perjalanan ditutup');
-      showScreen('awal');
+      showScreen('awal', false);
     };
 
-    $('btn-reset-lokal').onclick = () => {
-      localRows = [];
-      nomorTrip = 1;
-      saveStorage('uapong_rows', localRows);
-      saveStorage('uapong_trip_no', nomorTrip);
-      state.idPerjalanan = formatId(new Date(), nomorTrip);
-      state.titik = 1;
-      showToast('Riwayat lokal udah dikosongin');
-      render();
-    };
-
+    populateSelects();
+    $('inp-max').value = defaultMax;
+    $('inp-set-max').value = defaultMax;
+    $('inp-script-url').value = scriptUrl;
     render();
     connectWs();
   </script>
