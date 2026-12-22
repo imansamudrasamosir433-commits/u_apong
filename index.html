@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>U-APÔNG Kendali</title>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --line: #d6dde6;
+      --text: #111827;
+      --muted: #5b6472;
+      --blue: #1d6ce0;
+      --blue-soft: #eaf2ff;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100dvh;
+    }
+    .app {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 20px 24px;
+      box-shadow: 0 0 24px rgba(17, 24, 39, 0.08);
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .pill.ok { background: var(--green-soft); color: var(--green); }
+    .pill.sim { background: var(--amber-soft); color: var(--amber); }
+    .pill.err { background: var(--red-soft); color: var(--red); }
+    .estop-banner {
+      display: none;
+      background: var(--red);
+      color: #fff;
+      font-weight: 700;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    .estop-banner.show { display: block; }
+    .screen { display: none; flex-direction: column; flex: 1; }
+    .screen.active { display: flex; }
+    h1 { font-size: 24px; margin: 0 0 14px; }
+    label { font-size: 13px; color: var(--muted); display: block; margin: 14px 0 6px; font-weight: 600; }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 13px 12px;
+      font-size: 16px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text);
+    }
+    .info-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .btn {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 14px;
+      border: 1.5px solid var(--blue);
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn.primary { background: var(--blue); color: #fff; }
+    .btn.ghost {
+      border-color: var(--line);
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:active:not(:disabled) { filter: brightness(0.94); }
+    .spacer { flex: 1; min-height: 14px; }
+    .subhead { text-align: center; font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 280px;
+      width: 100%;
+      margin: 12px auto 8px;
+    }
+    .dir-btn {
+      height: 76px;
+      border-radius: 18px;
+      border: 2px solid var(--blue);
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 28px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .dir-btn.active {
+      background: var(--blue);
+      color: #fff;
+      transform: scale(0.97);
+    }
+    .hint {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 4px 0 14px;
+      min-height: 18px;
+    }
+    .spd-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .spd-btn {
+      min-height: 46px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .spd-btn.active {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .lock-badge {
+      align-self: center;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--red);
+      background: var(--red-soft);
+      color: var(--red);
+      font-weight: 700;
+      font-size: 13px;
+      margin: 4px 0 18px;
+    }
+    .count-big {
+      text-align: center;
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+    .count-label { text-align: center; font-size: 15px; font-weight: 600; color: var(--muted); margin: 10px 0 8px; }
+    .bar-wrap {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      overflow: hidden;
+      margin-bottom: 10px;
+      border: 1px solid var(--line);
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+    .count-meta { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .kor-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 8px; }
+    .kor-btn {
+      min-height: 56px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .kor-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .sim-panel {
+      margin: 12px 0 14px;
+      padding: 12px;
+      border: 1.5px dashed #d97706;
+      background: #fffbeb;
+      border-radius: 12px;
+    }
+    .sim-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .sim-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .sim-btn {
+      min-height: 40px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid #d97706;
+      background: #ffffff;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sim-btn:active { background: #fef3c7; }
+    .sim-btn.danger { border-color: var(--red); color: var(--red); }
+    .list { border-top: 1px solid var(--line); margin-top: 6px; }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 2px;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+      gap: 8px;
+    }
+    .row.total { font-weight: 800; font-size: 17px; border-bottom-width: 2px; }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      margin-left: 6px;
+    }
+    .tag.ok { background: var(--green-soft); color: var(--green); }
+    .status-note { margin: 14px 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .status-note strong { color: var(--green); }
+    .link-reset {
+      background: none;
+      border: none;
+      color: var(--muted);
+      text-decoration: underline;
+      font-size: 12px;
+      padding: 4px 0;
+      cursor: pointer;
+      align-self: center;
+      margin-top: 8px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      display: none;
+      text-align: center;
+      max-width: 90vw;
+      z-index: 99;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <strong>U-APÔNG</strong>
+      <span class="pill sim" id="conn-pill">Mode Simulasi</span>
+    </div>
+
+    <div class="estop-banner" id="estop-banner">E-STOP AKTIF — DAYA MOTOR DIPUTUS</div>
+
+    <!-- Layar 1: Awal -->
+    <section class="screen active" id="scr-awal">
+      <h1>Perjalanan baru</h1>
+      <label for="sel-blok">Blok kebun</label>
+      <select id="sel-blok">
+        <option value="B-01">B-01</option>
+        <option value="B-02">B-02</option>
+        <option value="B-03" selected>B-03</option>
+        <option value="B-05">B-05</option>
+      </select>
+
+      <label for="sel-op">Operator</label>
+      <select id="sel-op">
+        <option value="Iman">Iman</option>
+        <option value="Operator 1">Operator 1</option>
+        <option value="Operator 2">Operator 2</option>
+      </select>
+
+      <label for="inp-max">Batas maksimal muatan (butir)</label>
+      <input type="number" id="inp-max" min="1" max="500" value="15">
+
+      <div class="info-box" id="awal-bat">Baterai: 86% (13.4V · 0.2A) · ± 2,0 jam</div>
+      <div class="spacer"></div>
+      <button class="btn primary" id="btn-mulai">Mulai perjalanan</button>
+    </section>
+
+    <!-- Layar 2: Jalan -->
+    <section class="screen" id="scr-jalan">
+      <div class="subhead" id="jalan-head">Jalan · baterai 86% · blok B-03</div>
+      <div class="dpad">
+        <div></div>
+        <button class="dir-btn" data-dir="W" aria-label="Maju">▲</button>
+        <div></div>
+        <button class="dir-btn" data-dir="A" aria-label="Kiri">◄</button>
+        <div></div>
+        <button class="dir-btn" data-dir="D" aria-label="Kanan">►</button>
+        <div></div>
+        <button class="dir-btn" data-dir="S" aria-label="Mundur">▼</button>
+        <div></div>
+      </div>
+      <div class="hint" id="drive-hint">Tahan tombol untuk bergerak</div>
+
+      <label style="margin-top:0">Kecepatan</label>
+      <div class="spd-row">
+        <button class="spd-btn" data-spd="1">1</button>
+        <button class="spd-btn active" data-spd="2">2</button>
+        <button class="spd-btn" data-spd="3">3</button>
+      </div>
+
+      <div class="sim-panel">
+        <div class="sim-title">Panel Simulasi (pengganti ESP32)</div>
+        <div class="sim-row">
+          <button class="sim-btn danger" id="sim-estop-btn">Aktifkan E-Stop</button>
+          <button class="sim-btn" id="sim-fs-btn">Tes Failsafe 2 dtk</button>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+      <button class="btn" id="btn-ke-muat" style="margin-bottom:10px">Mode muat</button>
+      <button class="btn ghost" id="btn-ke-ringkasan">Lihat ringkasan</button>
+    </section>
+
+    <!-- Layar 3: Muat -->
+    <section class="screen" id="scr-muat">
+      <div class="subhead" id="muat-head">Muat · titik kumpul 1</div>
+      <div class="lock-badge" id="muat-badge">Motor terkunci</div>
+
+      <div class="count-big" id="muat-total">0/15</div>
+      <div class="count-label" id="muat-label">sisa kapasitas 15 butir</div>
+      <div class="bar-wrap"><div class="bar-fill" id="muat-bar"></div></div>
+      <div class="count-meta" id="muat-meta">Sensor IR: 0 · Koreksi: +0</div>
+
+      <div class="kor-row">
+        <button class="kor-btn" id="btn-min">−1</button>
+        <button class="kor-btn" id="btn-plus">+1</button>
+      </div>
+      <div class="hint" style="margin-bottom:4px">Koreksi manual bila ada yang kelewat</div>
+
+      <div class="sim-panel">
+        <div class="sim-title">Panel Simulasi Sensor IR</div>
+        <div class="sim-row">
+          <button class="sim-btn" id="sim-ir-ok">IR1 → IR2 (+1)</button>
+          <button class="sim-btn" id="sim-ir-err">IR2 duluan (tolak)</button>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+      <button class="btn primary" id="btn-selesai-muat">Selesai muat</button>
+    </section>
+
+    <!-- Layar 4: Ringkasan -->
+    <section class="screen" id="scr-ringkasan">
+      <div class="subhead" id="ring-head">Ringkasan · blok B-03 · Iman</div>
+      <div class="list" id="ring-list"></div>
+
+      <div class="status-note">
+        <strong id="sd-status">✓ tersimpan di memori browser</strong><br>
+        <span id="sync-status">0 transaksi menunggu sinkron</span>
+      </div>
+
+      <div class="spacer"></div>
+      <button class="btn ghost" id="btn-lanjut-jalan" style="margin-bottom:10px">Ke titik kumpul berikutnya</button>
+      <button class="btn" id="btn-sinkron" style="margin-bottom:10px">Sinkron ke Google Sheets</button>
+      <button class="btn primary" id="btn-tutup">Tutup perjalanan</button>
+      <button class="link-reset" id="btn-reset-lokal">Hapus riwayat tes lokal</button>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby9284Nus6tk2kPxPZ-nrjtYNs68ariqyC6tsr7qNRYgytqPx59-KgLdDuVRIgc7mHF/exec';
+    const isEsp32 = (location.hostname === '192.168.4.1');
+
+    let ws = null;
+    let driveTimer = null;
+    let failsafeTimer = null;
+    let activeDir = null;
+    let toastTimer = null;
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function formatWaktu(d) {
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+    }
+    function formatId(d, tripNo) {
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}-${pad2(tripNo)}`;
+    }
+
+    function loadStorage(key, fallback) {
+      try {
+        const v = localStorage.getItem(key);
+        return v ? JSON.parse(v) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+    function saveStorage(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+    }
+
+    let nomorTrip = loadStorage('uapong_trip_no', 1);
+    let localRows = loadStorage('uapong_rows', []);
+
+    const state = {
+      idPerjalanan: formatId(new Date(), nomorTrip),
+      blok: 'B-03',
+      op: 'Iman',
+      bat: 86,
+      volt: 13.4,
+      arus: 0.2,
+      estop: false,
+      mode: 'awal',
+      spd: 2,
+      pwmL: 1500,
+      pwmR: 1500,
+      titik: 1,
+      ir: 0,
+      kor: 0,
+      max: 15,
+      penuh: false,
+      sdOk: true,
+      tripLog: []
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function sendCmd(obj) {
+      if (isEsp32 && ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify(obj));
+      }
+    }
+
+    function showScreen(name) {
+      state.mode = name;
+      ['awal', 'jalan', 'muat', 'ringkasan'].forEach(s => {
+        $('scr-' + s).classList.toggle('active', s === name);
+      });
+      if (name !== 'jalan') stopDrive();
+      render();
+    }
+
+    function render() {
+      const pill = $('conn-pill');
+      if (!isEsp32) {
+        pill.textContent = 'Mode Simulasi';
+        pill.className = 'pill sim';
+      } else if (ws && ws.readyState === WebSocket.OPEN) {
+        pill.textContent = 'Terhubung';
+        pill.className = 'pill ok';
+      } else {
+        pill.textContent = 'Terputus';
+        pill.className = 'pill err';
+      }
+
+      document.querySelectorAll('.sim-panel').forEach(el => {
+        el.style.display = isEsp32 ? 'none' : 'block';
+      });
+      $('btn-reset-lokal').style.display = isEsp32 ? 'none' : 'inline-block';
+
+      $('estop-banner').classList.toggle('show', state.estop);
+      if (!isEsp32) {
+        $('sim-estop-btn').textContent = state.estop ? 'Lepas E-Stop' : 'Aktifkan E-Stop';
+      }
+
+      const estJam = (state.bat / 43).toFixed(1).replace('.', ',');
+      $('awal-bat').textContent = `Baterai: ${state.bat}% (${state.volt.toFixed(1)}V · ${state.arus.toFixed(1)}A) · ± ${estJam} jam`;
+      $('jalan-head').textContent = `Jalan · ${state.bat}% · ${state.arus.toFixed(1)}A · blok ${state.blok}`;
+      $('muat-head').textContent = `Muat · titik kumpul ${state.titik}`;
+
+      const total = state.ir + state.kor;
+      const penuh = state.penuh || total >= state.max;
+      const sisa = Math.max(0, state.max - total);
+      const pct = state.max > 0 ? Math.min(100, Math.round((total / state.max) * 100)) : 0;
+      const korStr = (state.kor >= 0 ? '+' : '') + state.kor;
+
+      $('muat-total').textContent = `${total}/${state.max}`;
+      $('muat-label').textContent = penuh
+        ? `PENUH — batas ${state.max} tercapai`
+        : `sisa kapasitas ${sisa} butir`;
+      $('muat-label').style.color = penuh ? 'var(--red)' : 'var(--muted)';
+      $('muat-badge').textContent = penuh
+        ? 'Muatan penuh · masuk dikunci'
+        : 'Motor terkunci';
+      $('muat-bar').style.width = `${pct}%`;
+      $('muat-bar').style.background = penuh
+        ? 'var(--red)'
+        : (pct >= 75 ? '#d97706' : 'var(--green)');
+      $('muat-meta').textContent = `Sensor IR: ${state.ir} · Koreksi: ${korStr}`;
+      $('btn-plus').disabled = penuh;
+      $('btn-min').disabled = total <= 0;
+
+      document.querySelectorAll('.spd-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.spd) === state.spd);
+      });
+
+      $('ring-head').textContent = `Ringkasan · blok ${state.blok} · ${state.op}`;
+      const list = $('ring-list');
+      list.innerHTML = '';
+      const activeRows = isEsp32
+        ? state.tripLog
+        : localRows.filter(r => r.id_perjalanan === state.idPerjalanan);
+
+      let grandTotal = 0;
+      activeRows.forEach(item => {
+        const irVal = isEsp32 ? item.ir : item.jumlah_buah;
+        const korVal = isEsp32 ? item.kor : item.koreksi;
+        const titikVal = isEsp32 ? item.titik : item.titik_kumpul;
+        const sub = irVal + korVal;
+        grandTotal += sub;
+
+        const row = document.createElement('div');
+        row.className = 'row';
+        const left = document.createElement('span');
+        left.textContent = `Titik ${titikVal}`;
+        if (!isEsp32) {
+          const tag = document.createElement('span');
+          tag.className = 'tag' + (item.status_sinkron === 'terkirim' ? ' ok' : '');
+          tag.textContent = item.status_sinkron;
+          left.appendChild(tag);
+        }
+        const right = document.createElement('span');
+        right.textContent = `${sub} butir`;
+        row.append(left, right);
+        list.appendChild(row);
+      });
+
+      if (activeRows.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'row';
+        empty.style.color = 'var(--muted)';
+        empty.textContent = 'Belum ada titik tersimpan';
+        list.appendChild(empty);
+      }
+
+      const totRow = document.createElement('div');
+      totRow.className = 'row total';
+      const tL = document.createElement('span'); tL.textContent = 'Total';
+      const tR = document.createElement('span'); tR.textContent = `${grandTotal} butir`;
+      totRow.append(tL, tR);
+      list.appendChild(totRow);
+
+      if (isEsp32) {
+        $('sd-status').textContent = state.sdOk ? '✓ tersimpan di microSD' : '⚠ microSD belum terbaca';
+        $('sd-status').style.color = state.sdOk ? 'var(--green)' : 'var(--red)';
+        $('sync-status').textContent = `siap sinkron ke spreadsheet (${activeRows.length} transaksi)`;
+      } else {
+        const pending = localRows.filter(r => r.status_sinkron === 'belum').length;
+        $('sd-status').textContent = '✓ tersimpan di memori browser (pengganti microSD)';
+        $('sd-status').style.color = 'var(--green)';
+        $('sync-status').textContent = `${pending} transaksi belum disinkron ke Google Sheets`;
+      }
+    }
+
+    function connectWs() {
+      if (!isEsp32) return;
+      ws = new WebSocket(`ws://${location.hostname}:81/`);
+      ws.onopen = () => render();
+      ws.onclose = () => {
+        stopDrive();
+        render();
+        setTimeout(connectWs, 1500);
+      };
+      ws.onmessage = ev => {
+        try {
+          const d = JSON.parse(ev.data);
+          if (typeof d.bat === 'number') state.bat = d.bat;
+          if (typeof d.volt === 'number') state.volt = d.volt;
+          if (typeof d.arus === 'number') state.arus = d.arus;
+          if (typeof d.estop === 'boolean') state.estop = d.estop;
+          if (typeof d.ir === 'number') state.ir = d.ir;
+          if (typeof d.kor === 'number') state.kor = d.kor;
+          if (typeof d.titik === 'number') state.titik = d.titik;
+          if (typeof d.max === 'number') state.max = d.max;
+          if (typeof d.penuh === 'boolean') state.penuh = d.penuh;
+          if (typeof d.sd === 'boolean') state.sdOk = d.sd;
+          if (Array.isArray(d.tripLog)) state.tripLog = d.tripLog;
+          render();
+        } catch (_) {}
+      };
+    }
+
+    function applySimDrive(dir) {
+      const delta = state.spd === 1 ? 150 : (state.spd === 2 ? 300 : 500);
+      if (dir === 'W') { state.pwmL = 1500 + delta; state.pwmR = 1500 + delta; }
+      else if (dir === 'S') { state.pwmL = 1500 - delta; state.pwmR = 1500 - delta; }
+      else if (dir === 'A') { state.pwmL = 1500 + Math.round(delta / 3); state.pwmR = 1500 + delta; }
+      else if (dir === 'D') { state.pwmL = 1500 + delta; state.pwmR = 1500 + Math.round(delta / 3); }
+      else { state.pwmL = 1500; state.pwmR = 1500; }
+      state.arus = dir === 'STOP' ? 0.2 : (state.spd === 1 ? 6.2 : (state.spd === 2 ? 12.4 : 19.8));
+      $('drive-hint').textContent = dir === 'STOP'
+        ? 'Tahan tombol untuk bergerak'
+        : `${dir} · Spd ${state.spd} · PWM L:${state.pwmL} R:${state.pwmR}`;
+      $('jalan-head').textContent = `Jalan · ${state.bat}% · ${state.arus.toFixed(1)}A · blok ${state.blok}`;
+    }
+
+    function startDrive(dir, el) {
+      if (state.estop) {
+        showToast('E-Stop aktif! Motor diputus.');
+        return;
+      }
+      if (activeDir === dir) return;
+      stopDrive();
+      if (failsafeTimer) { clearTimeout(failsafeTimer); failsafeTimer = null; }
+      activeDir = dir;
+      el.classList.add('active');
+      const emit = () => {
+        if (isEsp32) {
+          sendCmd({ cmd: 'drive', dir, spd: state.spd });
+          $('drive-hint').textContent = `Kirim ${dir} · kecepatan ${state.spd}`;
+        } else {
+          applySimDrive(dir);
+        }
+      };
+      emit();
+      driveTimer = setInterval(emit, 250);
+    }
+
+    function stopDrive() {
+      if (driveTimer) { clearInterval(driveTimer); driveTimer = null; }
+      document.querySelectorAll('.dir-btn').forEach(b => b.classList.remove('active'));
+      if (activeDir) {
+        activeDir = null;
+        if (isEsp32) {
+          sendCmd({ cmd: 'drive', dir: 'STOP', spd: state.spd });
+          $('drive-hint').textContent = 'Tahan tombol untuk bergerak';
+        } else {
+          applySimDrive('STOP');
+        }
+      }
+    }
+
+    async function sinkronSimulasi() {
+      const pending = localRows.filter(r => r.status_sinkron === 'belum');
+      if (pending.length === 0) {
+        showToast('Nggak ada data baru buat dikirim');
+        return;
+      }
+      const btn = $('btn-sinkron');
+      btn.disabled = true;
+      btn.textContent = 'Mengirim...';
+      let ok = 0;
+      let gagal = 0;
+
+      for (const row of pending) {
+        try {
+          const res = await fetch(SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              id_perjalanan: row.id_perjalanan,
+              waktu: row.waktu,
+              blok: row.blok,
+              operator: row.operator,
+              titik_kumpul: row.titik_kumpul,
+              jumlah_buah: row.jumlah_buah,
+              koreksi: row.koreksi
+            })
+          });
+          const data = await res.json();
+          if (data.status === 'ok' || data.status === 'duplikat') {
+            row.status_sinkron = 'terkirim';
+            ok++;
+          } else {
+            gagal++;
+          }
+        } catch (_) {
+          gagal++;
+        }
+      }
+
+      saveStorage('uapong_rows', localRows);
+      btn.disabled = false;
+      btn.textContent = 'Sinkron ke Google Sheets';
+      render();
+      showToast(`Sinkron beres! Terkirim: ${ok} · Gagal: ${gagal}`);
+    }
+
+    $('btn-mulai').onclick = () => {
+      state.blok = $('sel-blok').value;
+      state.op = $('sel-op').value;
+      const m = parseInt($('inp-max').value, 10);
+      state.max = (m >= 1 && m <= 500) ? m : 15;
+      $('inp-max').value = state.max;
+      state.titik = 1;
+      state.ir = 0;
+      state.kor = 0;
+      state.penuh = false;
+      state.tripLog = [];
+      state.idPerjalanan = formatId(new Date(), nomorTrip);
+      if (isEsp32) sendCmd({ cmd: 'start', blok: state.blok, op: state.op });
+      showScreen('jalan');
+    };
+
+    document.querySelectorAll('.spd-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.spd = Number(btn.dataset.spd);
+        render();
+      };
+    });
+
+    document.querySelectorAll('.dir-btn').forEach(btn => {
+      btn.oncontextmenu = e => e.preventDefault();
+      btn.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+        startDrive(btn.dataset.dir, btn);
+      });
+      btn.addEventListener('pointerup', stopDrive);
+      btn.addEventListener('pointercancel', stopDrive);
+      btn.addEventListener('lostpointercapture', stopDrive);
+    });
+    window.addEventListener('blur', stopDrive);
+
+    $('sim-estop-btn').onclick = () => {
+      state.estop = !state.estop;
+      if (state.estop) {
+        stopDrive();
+        showToast('E-Stop aktif! PWM dikunci ke 1500');
+      } else {
+        showToast('E-Stop dilepas');
+      }
+      render();
+    };
+
+    $('sim-fs-btn').onclick = () => {
+      if (state.estop) { showToast('E-Stop lagi aktif'); return; }
+      stopDrive();
+      applySimDrive('W');
+      $('drive-hint').textContent = 'Sinyal putus... menunggu failsafe 2 dtk';
+      if (failsafeTimer) clearTimeout(failsafeTimer);
+      failsafeTimer = setTimeout(() => {
+        applySimDrive('STOP');
+        $('drive-hint').textContent = 'FAILSAFE aktif — motor berhenti!';
+        showToast('Failsafe aktif: sinyal hilang > 2 dtk');
+      }, 2000);
+    };
+
+    $('btn-ke-muat').onclick = () => {
+      if (isEsp32) sendCmd({ cmd: 'mode', mode: 'muat' });
+      showScreen('muat');
+    };
+    $('btn-ke-ringkasan').onclick = () => {
+      if (isEsp32) sendCmd({ cmd: 'mode', mode: 'ringkasan' });
+      showScreen('ringkasan');
+    };
+
+    $('btn-plus').onclick = () => {
+      if (state.penuh || (state.ir + state.kor >= state.max)) {
+        showToast(`Penuh! Batas maksimal ${state.max}`);
+        return;
+      }
+      state.kor++;
+      state.penuh = (state.ir + state.kor >= state.max);
+      if (isEsp32) sendCmd({ cmd: 'kor', delta: 1 });
+      if (state.penuh) showToast(`Penuh ${state.max}/${state.max}! Masuk dikunci.`);
+      render();
+    };
+
+    $('btn-min').onclick = () => {
+      if (state.ir + state.kor > 0) {
+        state.kor--;
+        state.penuh = (state.ir + state.kor >= state.max);
+        if (isEsp32) sendCmd({ cmd: 'kor', delta: -1 });
+        render();
+      }
+    };
+
+    $('sim-ir-ok').onclick = () => {
+      if (state.penuh || (state.ir + state.kor >= state.max)) {
+        showToast(`Ditolak! Udah penuh ${state.max}/${state.max}`);
+        return;
+      }
+      state.ir++;
+      state.penuh = (state.ir + state.kor >= state.max);
+      if (state.penuh) {
+        showToast(`Buah masuk! PENUH ${state.max}/${state.max} — sistem ngunci`);
+      }
+      render();
+    };
+
+    $('sim-ir-err').onclick = () => {
+      showToast('Diabaikan: IR2 duluan (arah salah/tangan)');
+    };
+
+    $('btn-selesai-muat').onclick = () => {
+      if (isEsp32) {
+        sendCmd({ cmd: 'selesai' });
+      } else {
+        localRows.push({
+          id_perjalanan: state.idPerjalanan,
+          waktu: formatWaktu(new Date()),
+          blok: state.blok,
+          operator: state.op,
+          titik_kumpul: state.titik,
+          jumlah_buah: state.ir,
+          koreksi: state.kor,
+          status_sinkron: 'belum'
+        });
+        saveStorage('uapong_rows', localRows);
+        state.titik++;
+        state.ir = 0;
+        state.kor = 0;
+        state.penuh = false;
+      }
+      showScreen('ringkasan');
+    };
+
+    $('btn-lanjut-jalan').onclick = () => {
+      if (isEsp32) sendCmd({ cmd: 'mode', mode: 'jalan' });
+      showScreen('jalan');
+    };
+
+    $('btn-sinkron').onclick = () => {
+      if (isEsp32) {
+        sendCmd({ cmd: 'sinkron' });
+        showToast('Sinkron dimulai — Wi-Fi AP jeda bentar lalu nyambung lagi');
+      } else {
+        sinkronSimulasi();
+      }
+    };
+
+    $('btn-tutup').onclick = () => {
+      if (isEsp32) {
+        sendCmd({ cmd: 'tutup' });
+      } else {
+        nomorTrip++;
+        saveStorage('uapong_trip_no', nomorTrip);
+        state.idPerjalanan = formatId(new Date(), nomorTrip);
+        state.titik = 1;
+        state.ir = 0;
+        state.kor = 0;
+        state.penuh = false;
+      }
+      showToast('Perjalanan ditutup');
+      showScreen('awal');
+    };
+
+    $('btn-reset-lokal').onclick = () => {
+      localRows = [];
+      nomorTrip = 1;
+      saveStorage('uapong_rows', localRows);
+      saveStorage('uapong_trip_no', nomorTrip);
+      state.idPerjalanan = formatId(new Date(), nomorTrip);
+      state.titik = 1;
+      showToast('Riwayat lokal udah dikosongin');
+      render();
+    };
+
+    render();
+    connectWs();
+  </script>
+</body>
+</html>
